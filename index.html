@@ -1,1 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQVIREL Studio — 3D, 2D &amp; Web Creator Under 10MB</title>
+  <meta name="description" content="Build lightweight 3D, 2D, and web projects in AQVIREL Studio, practice coding lessons, and explore a built-in guidebook—all in one browser-based tool." />
+  <meta name="author" content="KRITHIK" />
+  <meta name="theme-color" content="#050508" />
+  <link rel="canonical" href="https://tejasreeramesh-creator.github.io/aqvirel/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308090e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' font-family='sans-serif' font-weight='900' fill='%23f5d76e'%3EA%3C/text%3E%3C/svg%3E" />
 
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AQVIREL Studio — 3D, 2D &amp; Web Creator Under 10MB" />
+  <meta property="og:description" content="Build lightweight 3D, 2D, and web projects in AQVIREL Studio, practice coding lessons, and explore a built-in guidebook—all in one browser-based tool." />
+  <meta property="og:url" content="https://tejasreeramesh-creator.github.io/aqvirel/" />
+  <meta property="og:image" content="https://tejasreeramesh-creator.github.io/aqvirel/og-preview.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AQVIREL Studio — 3D, 2D &amp; Web Creator Under 10MB" />
+  <meta name="twitter:description" content="Build lightweight 3D, 2D, and web projects in AQVIREL Studio, practice coding lessons, and explore a built-in guidebook—all in one browser-based tool." />
+  <meta name="twitter:image" content="https://tejasreeramesh-creator.github.io/aqvirel/og-preview.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AQVIREL Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://tejasreeramesh-creator.github.io/aqvirel/",
+    "description": "Build lightweight 3D, 2D, and web projects in AQVIREL Studio, practice coding lessons, and explore a built-in guidebook—all in one browser-based tool.",
+    "author": {
+      "@type": "Person",
+      "name": "KRITHIK"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+
+  <canvas id="particleCanvas"></canvas>
+  <div class="aurora-orb orb-gold"></div>
+  <div class="aurora-orb orb-blue"></div>
+  <div id="cursorRing"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-btn" href="home.html" data-nav="home" onclick="return handleNavClick(event, 'home', 'home.html')">
+        <div class="brand-icon"><div class="brand-icon-inner">A</div></div>
+        <div>
+          <div class="gold-text" style="font-size:15px;font-weight:900;letter-spacing:.12em;">AQVIREL STUDIO</div>
+          <div style="font-size:10.5px;color:#cbd5e1;letter-spacing:.12em;">LUXURY BROWSER CREATOR • LESS THAN 10 MB</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <span class="pill pill-live"><span class="dot-pulse"></span>Bug-Free Sandbox</span>
+        <span class="pill pill-cap" id="headerCap">Cap: 10.00 MB</span>
+        <span class="pill pill-credit">⚡ <span id="headerCredits">0</span> Credits</span>
+        <a class="pill pill-heart" href="learn.html" onclick="return handleNavClick(event, 'learn', 'learn.html')">
+          <span>♥</span>
+          <span id="headerHearts">5/5</span>
+          <span id="headerHeartTimer" style="font-size:10px;opacity:.85;"></span>
+        </a>
+        <button class="btn btn-ghost btn-sm" onclick="openSettings()">⚙ Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside aria-label="Main Navigation">
+      <div class="sidebar">
+        <a class="nav-box active" href="home.html" data-nav="home" onclick="return handleNavClick(event, 'home', 'home.html')">
+          <div class="nav-icon">🏠</div>
+          <div>
+            <div class="nav-title">Home</div>
+            <div class="nav-sub">Overview, Examples &amp; FAQ</div>
+          </div>
+        </a>
+
+        <a class="nav-box" href="respiratory.html" data-nav="respiratory" onclick="return handleNavClick(event, 'respiratory', 'respiratory.html')">
+          <div class="nav-icon">📁</div>
+          <div>
+            <div class="nav-title">Respiratory</div>
+            <div class="nav-sub">Project Files &amp; Live Run</div>
+          </div>
+        </a>
+
+        <a class="nav-box" href="create.html" data-nav="create" onclick="return handleNavClick(event, 'create', 'create.html')">
+          <div class="nav-icon">✨</div>
+          <div>
+            <div class="nav-title">Create</div>
+            <div class="nav-sub">Manual (0 cr) or Client (40 cr)</div>
+          </div>
+        </a>
+
+        <div class="nav-row-pair">
+          <a class="nav-box" href="learn.html" data-nav="learn" onclick="return handleNavClick(event, 'learn', 'learn.html')">
+            <div class="nav-icon">🦊</div>
+            <div>
+              <div class="nav-title">Learn</div>
+              <div class="nav-sub">100 Lessons • +5 / +1 Cr</div>
+            </div>
+          </a>
+          <a class="book-side-btn" href="book.html" data-nav="book" title="Open Expanded Language Guide Book" onclick="return handleNavClick(event, 'book', 'book.html')">
+            <span style="font-size:16px;">📘</span>
+            <span>Book</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <main style="min-width:0;">
+      <div id="mainContent" class="view-enter"></div>
+
+      <section class="lux-card luxury-panel" style="margin-top:26px;padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 class="gold-text" style="font-size:19px;font-weight:900;">Guided Desk Walkthrough with Due</h2>
+            <p style="font-size:12.5px;color:#cbd5e1;">Watch Due type and test 3D, 2D, and web demos on the monitor with narrated steps.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button id="dueVoiceToggleBtn" class="btn btn-sky btn-sm" onclick="toggleDueVoice()">🔊 Due Voice: ON</button>
+            <span class="pill" style="color:#f5d76e;border-color:rgba(212,175,55,0.4);">🎬 10:00 Walkthrough</span>
+          </div>
+        </div>
+
+        <div class="video-shell">
+          <canvas id="guideVideoCanvas" width="980" height="440" style="width:100%;height:auto;display:block;"></canvas>
+          <div id="videoPlayOverlay" class="video-overlay-play" onclick="toggleGuideVideo()">
+            <div class="play-circle">▶</div>
+            <div style="font-size:13px;font-weight:800;color:#f5d76e;letter-spacing:.08em;background:rgba(5,6,12,0.85);padding:6px 14px;border-radius:999px;border:1px solid rgba(245,215,110,0.35);">PLAY 10:00 GUIDED DESK WALKTHROUGH</div>
+          </div>
+          <div class="video-controls">
+            <button id="videoPlayBtn" class="btn btn-gold btn-sm" onclick="toggleGuideVideo()">▶ Play</button>
+            <button class="btn btn-ghost btn-sm" onclick="restartGuideVideo()">↺ Restart</button>
+            <div class="video-progress" onclick="seekGuideVideo(event)">
+              <div id="videoProgressBar" class="video-progress-bar"></div>
+            </div>
+            <span id="videoTimeText" style="font-family:var(--mono);font-size:11px;color:#f5d76e;">00:00 / 10:00</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="quotes-banner">
+        <div style="max-width:760px;">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#f5d76e;margin-bottom:4px;">BUILDER NOTES</div>
+          <div id="quoteText" style="font-size:14px;font-weight:600;color:#f8fafc;">"Every bug you trace by hand turns a mystery into a rule you own."</div>
+          <div id="quoteAuthor" style="font-size:12px;color:#9ca3af;margin-top:3px;">— KRITHIK • AQVIREL Studio</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="prevQuote()">← Prev Quote</button>
+          <button class="btn btn-gold btn-sm" onclick="nextQuote()">Next Quote →</button>
+        </div>
+      </section>
+
+      <footer class="lux-card luxury-panel" style="margin-top:20px;padding:22px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid rgba(212,175,55,0.2);">
+          <div>
+            <div class="gold-text" style="font-size:15px;font-weight:900;letter-spacing:.12em;">AQVIREL STUDIO</div>
+            <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">Browser 3D, 2D &amp; Web Creator • Coding Practice • Expanded Guide Book</div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <a class="footer-link" href="#privacy-policy" onclick="openDocModal('privacy'); return false;">Privacy Policy</a>
+            <a class="footer-link" href="#terms-conditions" onclick="openDocModal('terms'); return false;">Terms &amp; Conditions</a>
+            <a class="footer-link" href="#about-site" onclick="openDocModal('about'); return false;">About This Website</a>
+            <a class="footer-link" href="robots.txt">robots.txt</a>
+            <a class="footer-link" href="sitemap.xml">sitemap.xml</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:12px;font-size:11.5px;color:#9ca3af;">
+          <span>© 2026 AQVIREL Studio — Created by <strong style="color:#f5d76e;">KRITHIK</strong></span>
+          <span>10 MB project limit • All audio and speech stop immediately when Sound is OFF.</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="creator-box">✦ AQVIREL STUDIO • CRAFTED BY KRITHIK ✦</div>
+  <div id="toastWrap"></div>
+
+  <div id="settingsModal" class="modal-overlay">
+    <div class="lux-card modal-panel" style="max-width:460px;">
+      <div class="modal-header">
+        <div class="gold-text" style="font-size:17px;font-weight:800;">Studio Settings</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="switch-row">
+          <div>
+            <div style="font-weight:700;color:#f7e7b4;">Animations</div>
+            <div style="font-size:12px;color:#9ca3af;">Cursor ring, scene motion &amp; transitions</div>
+          </div>
+          <input id="togAnim" type="checkbox" onchange="saveSettingsFromUI()" />
+        </label>
+        <label class="switch-row">
+          <div>
+            <div style="font-weight:700;color:#f7e7b4;">Effects</div>
+            <div style="font-size:12px;color:#9ca3af;">Particles, realistic scene details &amp; ripples</div>
+          </div>
+          <input id="togFx" type="checkbox" onchange="saveSettingsFromUI()" />
+        </label>
+        <label class="switch-row">
+          <div>
+            <div style="font-weight:700;color:#f7e7b4;">Sounds, Mouse Drag &amp; Due Voice</div>
+            <div style="font-size:12px;color:#9ca3af;">Turning this OFF stops all sound, drag audio &amp; speech</div>
+          </div>
+          <input id="togSnd" type="checkbox" onchange="saveSettingsFromUI()" />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-gold" onclick="closeModal('settingsModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appModal" class="modal-overlay">
+    <div class="lux-card modal-panel">
+      <div class="modal-header">
+        <div id="appModalTitle" class="gold-text" style="font-size:17px;font-weight:800;">Modal</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('appModal')">✕</button>
+      </div>
+      <div id="appModalBody" class="modal-body"></div>
+      <div id="appModalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="exportModal" class="modal-overlay">
+    <div class="lux-card modal-panel" style="max-width:760px;">
+      <div class="modal-header">
+        <div>
+          <div class="gold-text" style="font-size:17px;font-weight:800;">Export File — 30 Platforms</div>
+          <div id="exportSub" style="font-size:12px;color:#6ee7b7;margin-top:2px;">Click any platform to copy code &amp; open that website.</div>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="closeModal('exportModal')">← Back</button>
+      </div>
+      <div id="exportListBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('exportModal')">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="runModal" class="modal-overlay">
+    <div class="lux-card modal-panel wide">
+      <div class="modal-header" style="flex-wrap:wrap;background:#080a10;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:#7dd3fc;">▶ SANDBOX PREVIEW</span>
+          <span id="runRepoTitle" style="font-family:var(--mono);font-size:13px;color:#f5d76e;font-weight:700;">Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="setRunViewport('100%')">Desktop</button>
+          <button class="btn btn-ghost btn-sm" onclick="setRunViewport('390px')">Mobile</button>
+          <button class="btn btn-sky btn-sm" onclick="reloadRunSandbox()">↺ Re-Run</button>
+          <button class="btn btn-gold btn-sm" onclick="closeRunModal()">Close</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-rows:1fr 130px;flex:1;min-height:0;background:#0b0d14;">
+        <div style="display:flex;justify-content:center;overflow:auto;padding:10px;background:#11131d;">
+          <iframe id="runFrame" style="width:100%;height:100%;border:1px solid rgba(255,255,255,0.12);border-radius:10px;background:#090d16;" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+        </div>
+        <div style="border-top:1px solid rgba(212,175,55,0.28);background:#05060a;padding:10px 16px;overflow-y:auto;">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.18em;color:#7dd3fc;margin-bottom:6px;">SANDBOX CONSOLE OUTPUT</div>
+          <div id="runConsoleLog" style="font-family:var(--mono);font-size:12px;color:#d1d5db;display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="deployModal" class="modal-overlay">
+    <div class="lux-card modal-panel wide">
+      <div class="modal-header" style="flex-wrap:wrap;background:#08090f;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span class="pill pill-live"><span class="dot-pulse"></span>LOCAL BLOB PREVIEW</span>
+          <span id="deployLinkText" style="font-family:var(--mono);font-size:13px;color:#f5d76e;font-weight:700;">aqvirel/example.com</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="openDeployBlobTab()">Open Blob in New Tab ↗</button>
+          <button class="btn btn-emerald btn-sm" onclick="copyDeployedBundle()">📋 Copy Bundled HTML</button>
+          <button class="btn btn-gold btn-sm" onclick="closeModal('deployModal')">Close</button>
+        </div>
+      </div>
+      <iframe id="deployFrame" style="width:100%;flex:1;border:0;background:#090d16;" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+    </div>
+  </div>
+
+  <div id="docModal" class="modal-overlay">
+    <div class="lux-card modal-panel" style="max-width:900px;">
+      <div class="modal-header" style="flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="docTabPrivacy" class="btn btn-sm" onclick="openDocModal('privacy')">Privacy Policy</button>
+          <button id="docTabTerms" class="btn btn-sm" onclick="openDocModal('terms')">Terms &amp; Conditions</button>
+          <button id="docTabAbout" class="btn btn-sm" onclick="openDocModal('about')">About This Website</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('docModal')">✕</button>
+      </div>
+      <div id="docModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data-and-catalog.js"></script>
+  <script src="studio-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
