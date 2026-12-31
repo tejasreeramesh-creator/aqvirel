@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tejasreeramesh-creator.github.io/aqvirel/sitemap.xml
